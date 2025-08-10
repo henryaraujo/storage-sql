@@ -1,0 +1,56 @@
+{
+  "name": "storage-sql",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "A TypeScript library for SQL-like storage and query building in JavaScript/TypeScript projects",
+  "author": "Henrique Araujo",
+  "license": "MIT",
+  "keywords": [
+    "sql",
+    "storage",
+    "typescript",
+    "query-builder",
+    "localstorage",
+    "sessionstorage"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc",
+    "build:watch": "tsc --watch",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
+    "test:watch": "node --experimental-vm-modules node_modules/jest/bin/jest.js --watch",
+    "test:coverage": "node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage",
+    "clean": "rimraf dist",
+    "prepublishOnly": "npm run clean && npm run build && npm test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/henryaraujo/storage-sql.git"
+  },
+  "bugs": {
+    "url": "https://github.com/henryaraujo/storage-sql/issues"
+  },
+  "homepage": "https://github.com/henryaraujo/storage-sql#readme",
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "jest": "^30.0.5",
+    "jest-environment-jsdom": "^30.0.5",
+    "rimraf": "^6.0.1",
+    "ts-jest": "^29.4.1",
+    "typescript": "^5.9.2"
+  }
+}
